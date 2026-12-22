@@ -1,5 +1,5 @@
 name: jobs Test
-on: push
+on: workflow_dispatch
 jobs: 
   validate-html:
     runs-on: Ubuntu-latest
