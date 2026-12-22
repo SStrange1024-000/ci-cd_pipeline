@@ -1,5 +1,10 @@
-name: jobs Test
-on: push
+name: Sequential workflow Test
+# Sequential Workflow will run on push event
+on:
+  workflow_run: # It is an event that triggers a workflow run when another workflow run is requested or completed.
+    workflows: ["First Workflow"] # It specifies the name of the workflow that will trigger this workflow.
+    types:              #  It describes the type of activity that triggers the workflow run event.
+      - completed # it indicates that the workflow run event will be triggered when the specified workflow has completed its execution.
 jobs: 
   validate-html:
     runs-on: Ubuntu-latest

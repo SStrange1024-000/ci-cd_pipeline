@@ -17,3 +17,6 @@ jobs:
 
       - name: validate js file
         run: test -f script.js
+
+      - name: fail job
+        run: exit 1
