@@ -7,6 +7,7 @@ on:
       - completed # it indicates that the workflow run event will be triggered when the specified workflow has completed its execution.
 jobs: 
   validate-html:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }} # It checks if the conclusion of the triggering workflow run is 'success'.
     runs-on: Ubuntu-latest
 
     steps:
